@@ -1,137 +1,137 @@
 ---
-title: 'Markdown Guide'
+title: 'Markdown 简明指南'
 date: '2019-10-11'
-tags: ['github', 'guide']
+tags: ['github', '指南']
 draft: false
-summary: 'Markdown cheatsheet for all your blogging needs - headers, lists, images, tables and more! An illustrated guide based on GitHub Flavored Markdown.'
+summary: '写博客常用的 Markdown 速查：标题、列表、图片、表格等。基于 GitHub 风格的 Markdown。'
 ---
 
-# Introduction
+# 简介
 
-Markdown and Mdx parsing is supported via `unified`, and other remark and rehype packages. `next-mdx-remote` allows us to parse `.mdx` and `.md` files in a more flexible manner without touching webpack.
+本模板通过 `unified` 及 remark、rehype 等包解析 Markdown 与 MDX。`next-mdx-remote` 让我们能更灵活地解析 `.mdx` 与 `.md`，而无需改 webpack。
 
-GitHub flavored markdown is used. `mdx-prism` provides syntax highlighting capabilities for code blocks. Here's a demo of how everything looks.
+采用 GitHub 风格 Markdown。`mdx-prism` 为代码块提供语法高亮。下面是一份效果演示。
 
-The following markdown cheatsheet is adapted from: https://guides.github.com/features/mastering-markdown/
+本速查表改编自：https://guides.github.com/features/mastering-markdown/
 
-# What is Markdown?
+# 什么是 Markdown？
 
-Markdown is a way to style text on the web. You control the display of the document; formatting words as bold or italic, adding images, and creating lists are just a few of the things we can do with Markdown. Mostly, Markdown is just regular text with a few non-alphabetic characters thrown in, like `#` or `*`.
+Markdown 是一种在网页上排版文本的方式。你可以控制文档的呈现：加粗、斜体、插入图片、列表等。本质上就是普通文字加上少量像 `#` 或 `*` 这样的符号。
 
-# Syntax guide
+# 语法速查
 
-Here’s an overview of Markdown syntax that you can use anywhere on GitHub.com or in your own text files.
+以下是可在 GitHub 或本地文本中使用的 Markdown 语法概览。
 
-## Headers
-
-```
-# This is a h1 tag
-
-## This is a h2 tag
-
-#### This is a h4 tag
-```
-
-# This is a h1 tag
-
-## This is a h2 tag
-
-#### This is a h4 tag
-
-## Emphasis
+## 标题
 
 ```
-_This text will be italic_
+# 一级标题
 
-**This text will be bold**
+## 二级标题
 
-_You **can** combine them_
+#### 四级标题
 ```
 
-_This text will be italic_
+# 一级标题
 
-**This text will be bold**
+## 二级标题
 
-_You **can** combine them_
+#### 四级标题
 
-## Lists
-
-### Unordered
+## 强调
 
 ```
-- Item 1
-- Item 2
-  - Item 2a
-  - Item 2b
+*这段会变成斜体*
+
+**这段会变成粗体**
+
+*可以**混合**使用*
 ```
 
-- Item 1
-- Item 2
-  - Item 2a
-  - Item 2b
+_这段会变成斜体_
 
-### Ordered
+**这段会变成粗体**
+
+_可以**混合**使用_
+
+## 列表
+
+### 无序列表
 
 ```
-1. Item 1
-1. Item 2
-1. Item 3
-   1. Item 3a
-   1. Item 3b
+- 项目 1
+- 项目 2
+  - 项目 2a
+  - 项目 2b
 ```
 
-1. Item 1
-1. Item 2
-1. Item 3
-   1. Item 3a
-   1. Item 3b
+- 项目 1
+- 项目 2
+  - 项目 2a
+  - 项目 2b
 
-## Images
+### 有序列表
+
+```
+1. 项目 1
+1. 项目 2
+1. 项目 3
+   1. 项目 3a
+   1. 项目 3b
+```
+
+1. 项目 1
+1. 项目 2
+1. 项目 3
+   1. 项目 3a
+   1. 项目 3b
+
+## 图片
 
 ```
 ![GitHub Logo](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png)
-Format: ![Alt Text](url)
+格式：![替代文字](url)
 ```
 
 ![GitHub Logo](https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png)
 
-## Links
+## 链接
 
 ```
-http://github.com - automatic!
+http://github.com - 自动识别！
+
 [GitHub](http://github.com)
 ```
 
-http://github.com - automatic!
+http://github.com - 自动识别！  
 [GitHub](http://github.com)
 
-## Blockquotes
+## 引用
 
 ```
-As Kanye West said:
+正如某人所说：
 
-> We're living the future so
-> the present is our past.
+> 我们活在未来，
+> 所以当下已成过去。
 ```
 
-As Kanye West said:
+正如某人所说：
 
-> We're living the future so
-> the present is our past.
+> 我们活在未来，
+> 所以当下已成过去。
 
-## Inline code
+## 行内代码
 
 ```
-I think you should use an
-`<addr>` element here instead.
+建议这里使用
+`<addr>` 元素。
 ```
 
-I think you should use an
-`<addr>` element here instead.
+建议这里使用 `<addr>` 元素。
 
-## Syntax highlighting
+## 语法高亮
 
-Here’s an example of how you can use syntax highlighting with [GitHub Flavored Markdown](https://help.github.com/articles/basic-writing-and-formatting-syntax/):
+以下为 [GitHub 风格 Markdown](https://help.github.com/articles/basic-writing-and-formatting-syntax/) 的代码高亮示例：
 
 ````
 ```js:fancyAlert.js
@@ -143,7 +143,7 @@ function fancyAlert(arg) {
 ```
 ````
 
-And here's how it looks - nicely colored with styled code titles!
+效果如下（带样式与标题）：
 
 ```js:fancyAlert.js
 function fancyAlert(arg) {
@@ -153,46 +153,46 @@ function fancyAlert(arg) {
 }
 ```
 
-## Footnotes
+## 脚注
 
 ```
-Here is a simple footnote[^1]. With some additional text after it.
+这是一段带脚注的正文[^1]。后面还可以继续写。
 
-[^1]: My reference.
+[^1]: 脚注内容。
 ```
 
-Here is a simple footnote[^1]. With some additional text after it.
+这是一段带脚注的正文[^1]。后面还可以继续写。
 
-[^1]: My reference.
+[^1]: 脚注内容。
 
-## Task Lists
-
-```
-- [x] list syntax required (any unordered or ordered list supported)
-- [x] this is a complete item
-- [ ] this is an incomplete item
-```
-
-- [x] list syntax required (any unordered or ordered list supported)
-- [x] this is a complete item
-- [ ] this is an incomplete item
-
-## Tables
-
-You can create tables by assembling a list of words and dividing them with hyphens `-` (for the first row), and then separating each column with a pipe `|`:
+## 任务列表
 
 ```
-| First Header                | Second Header                |
-| --------------------------- | ---------------------------- |
-| Content from cell 1         | Content from cell 2          |
-| Content in the first column | Content in the second column |
+- [x] 需要列表语法（有序或无序均可）
+- [x] 已完成项
+- [ ] 未完成项
 ```
 
-| First Header                | Second Header                |
-| --------------------------- | ---------------------------- |
-| Content from cell 1         | Content from cell 2          |
-| Content in the first column | Content in the second column |
+- [x] 需要列表语法（有序或无序均可）
+- [x] 已完成项
+- [ ] 未完成项
 
-## Strikethrough
+## 表格
 
-Any word wrapped with two tildes (like `~~this~~`) will appear ~~crossed out~~.
+用短横线 `-` 做表头行，用竖线 `|` 分隔列：
+
+```
+| 第一列表头     | 第二列表头     |
+| -------------- | -------------- |
+| 单元格 1       | 单元格 2       |
+| 第一列内容     | 第二列内容     |
+```
+
+| 第一列表头 | 第二列表头 |
+| ---------- | ---------- |
+| 单元格 1   | 单元格 2   |
+| 第一列内容 | 第二列内容 |
+
+## 删除线
+
+用两个波浪号包住的文字会显示为~~删除~~，例如 `~~这样~~`。

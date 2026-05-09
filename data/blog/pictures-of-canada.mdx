@@ -1,82 +1,66 @@
 ---
-title: O Canada
+title: 加拿大风光
 date: '2017-07-15'
-tags: ['holiday', 'canada', 'images']
+tags: ['旅行', '加拿大', '图片']
 draft: false
 layout: PostBanner
 images: ['/static/images/canada/mountains.jpg']
-summary: The scenic lands of Canada featuring maple leaves, snow-capped mountains, turquoise lakes and Toronto. Take in the sights in this photo gallery exhibition and see how easy it is to replicate with some MDX magic and tailwind classes.
+summary: 枫叶、雪山、碧湖与多伦多——加拿大风景图集。用 MDX 与 Tailwind 类即可轻松复现本相册效果。
 ---
 
-The scenic lands of Canada featuring maple leaves, snow-capped mountains, turquoise lakes and Toronto. Take in the sights in this photo gallery exhibition and see how easy it is to replicate with some MDX magic and tailwind classes.
+加拿大风光：枫叶、雪山、碧湖与多伦多。本图集展示这些景致，并说明如何用 MDX 与 Tailwind 类轻松实现类似效果。
 
-Features images served using `next/image` component. The locally stored images are located in a folder with the following path: `/static/images/canada/[filename].jpg`
+图片通过 `next/image` 组件加载。本地图片路径为：`/static/images/canada/[文件名].jpg`。
 
-Since we are using mdx, we can create a simple responsive flexbox grid to display our images with a few tailwind css classes.
+使用 MDX 时，只需少量 Tailwind 类即可做出响应式 flex 网格展示图片。
 
 ---
 
-# Gallery
+# 图集
 
 <div className="-mx-2 flex flex-wrap overflow-hidden xl:-mx-2">
   <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Maple](/static/images/canada/maple.jpg)
+    ![枫叶](/static/images/canada/maple.jpg)
   </div>
   <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Lake](/static/images/canada/lake.jpg)
+    ![湖泊](/static/images/canada/lake.jpg)
   </div>
   <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Mountains](/static/images/canada/mountains.jpg)
+    ![山峦](/static/images/canada/mountains.jpg)
   </div>
   <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Toronto](/static/images/canada/toronto.jpg)
+    ![多伦多](/static/images/canada/toronto.jpg)
   </div>
 </div>
 
-# Implementation
+# 实现方式
 
 ```js
 <div className="-mx-2 flex flex-wrap overflow-hidden xl:-mx-2">
   <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Maple](/static/images/canada/maple.jpg)
+    ![枫叶](/static/images/canada/maple.jpg)
   </div>
-  <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Lake](/static/images/canada/lake.jpg)
-  </div>
-  <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Mountains](/static/images/canada/mountains.jpg)
-  </div>
-  <div className="my-1 w-full overflow-hidden px-2 xl:my-1 xl:w-1/2 xl:px-2">
-    ![Toronto](/static/images/canada/toronto.jpg)
-  </div>
+  ...
 </div>
 ```
 
-With MDX v2, one can interleave markdown in jsx as shown in the example code.
+在 MDX v2 中，可以像示例中那样在 JSX 里混写 Markdown。
 
-### Photo Credits
+### 图片来源
 
 <div>
-  Maple photo by [Guillaume
-  Jaillet](https://unsplash.com/@i_am_g?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
-  on
-  [Unsplash](https://unsplash.com/s/photos/canada?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
+  枫叶照片来自 [Guillaume Jaillet](https://unsplash.com/@i_am_g)， 发布于
+  [Unsplash](https://unsplash.com/s/photos/canada)
 </div>
 <div>
-  Mountains photo by [John
-  Lee](https://unsplash.com/@john_artifexfilms?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
-  on
-  [Unsplash](https://unsplash.com/s/photos/canada?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
+  山峦照片来自 [John Lee](https://unsplash.com/@john_artifexfilms)， 发布于
+  [Unsplash](https://unsplash.com/s/photos/canada)
 </div>
 <div>
-  Lake photo by [Tj
-  Holowaychuk](https://unsplash.com/@tjholowaychuk?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
-  on
-  [Unsplash](https://unsplash.com/s/photos/canada?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
+  湖泊照片来自 [Tj Holowaychuk](https://unsplash.com/@tjholowaychuk)， 发布于
+  [Unsplash](https://unsplash.com/s/photos/canada)
 </div>
 <div>
-  Toronto photo by [Matthew
-  Henry](https://unsplash.com/@matthewhenry?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
-  on
-  [Unsplash](https://unsplash.com/s/photos/canada?utm_source=unsplash&amp;utm_medium=referral&amp;utm_content=creditCopyText)
+  多伦多照片来自 [Matthew Henry](https://unsplash.com/@matthewhenry)， 发布于
+  [Unsplash](https://unsplash.com/s/photos/canada)
 </div>

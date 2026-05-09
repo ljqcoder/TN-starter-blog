@@ -1,19 +1,19 @@
 ---
-title: Images in Next.js
+title: Next.js 中的图片使用
 date: '2020-11-11'
-tags: ['next js', 'guide']
+tags: ['next-js', '指南']
 draft: false
-summary: 'In this article we introduce adding images in the tailwind starter blog and the benefits and limitations of the next/image component.'
+summary: '本文介绍在本 Tailwind 博客中如何添加图片，以及 next/image 组件的优势与限制。'
 authors: ['sparrowhawk']
 ---
 
-# Introduction
+# 简介
 
-The tailwind starter blog has out of the box support for [Next.js's built-in image component](https://nextjs.org/docs/api-reference/next/image) and automatically swaps out default image tags in markdown or mdx documents to use the Image component provided.
+本 Tailwind 博客模板已内置对 [Next.js 图片组件](https://nextjs.org/docs/api-reference/next/image) 的支持，并会在构建时自动将 Markdown/MDX 中的默认图片标签替换为该 Image 组件。
 
-# Usage
+# 使用方式
 
-To use in a new page route / javascript file, simply import the image component and call it e.g.
+在页面路由或 JS 文件中，只需导入 Image 并调用即可，例如：
 
 ```js
 import Image from 'next/image'
@@ -21,9 +21,9 @@ import Image from 'next/image'
 function Home() {
   return (
     <>
-      <h1>My Homepage</h1>
-      <Image src="/me.png" alt="Picture of the author" width={500} height={500} />
-      <p>Welcome to my homepage!</p>
+      <h1>我的首页</h1>
+      <Image src="/me.png" alt="作者照片" width={500} height={500} />
+      <p>欢迎来到我的首页！</p>
     </>
   )
 }
@@ -31,42 +31,40 @@ function Home() {
 export default Home
 ```
 
-For a markdown file, the default image tag can be used and the default `img` tag gets replaced by the `Image` component in the build process.
+在 Markdown 中可直接使用默认图片语法，构建时会自动替换为 Image 组件。
 
-Assuming we have a file called `ocean.jpg` in `static/images/ocean.jpg`, the following line of code would generate the optimized image.
+若在 `static/images/ocean.jpg` 有文件 `ocean.jpg`，下面这行会生成优化后的图片：
 
 ```
-![ocean](/static/images/ocean.jpg)
+![海洋](/static/images/ocean.jpg)
 ```
 
-Alternatively, since we are using mdx, we can just use the image component directly! Note, that you would have to provide a fixed width and height. The `img` tag method parses the dimension automatically.
+若使用 MDX，也可以直接使用 Image 组件，但需指定宽高；用 `img` 语法时尺寸会自动解析。
 
 ```js
-<Image alt="ocean" src="/static/images/ocean.jpg" width={256} height={128} />
+<Image alt="海洋" src="/static/images/ocean.jpg" width={256} height={128} />
 ```
 
-_Note_: If you try to save the image, it is in webp format, if your browser supports it!
+_说明_：若在浏览器中保存图片，会得到 WebP 格式（在浏览器支持的情况下）。
 
-![ocean](/static/images/ocean.jpeg)
+![海洋](/static/images/ocean.jpeg)
 
-Photo by [YUCAR FotoGrafik](https://unsplash.com/@yucar?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
-on [Unsplash](https://unsplash.com/s/photos/sea?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+照片来自 [YUCAR FotoGrafik](https://unsplash.com/@yucar)，
+[Unsplash](https://unsplash.com/s/photos/sea)
 
-# Benefits
+# 优势
 
-- Smaller image size with Webp (~30% smaller than jpeg)
-- Responsive images - the correct image size is served based on the user's viewport
-- Lazy loading - images load as they are scrolled to the viewport
-- Avoids [Cumulative Layout Shift](https://web.dev/cls/)
-- Optimization on demand instead of build-time - no increase in build time!
+- WebP 更小（约比 JPEG 小 30%）
+- 响应式：按视口提供合适尺寸
+- 懒加载：进入视口再加载
+- 减少 [累积布局偏移 (CLS)](https://web.dev/cls/)
+- 按需优化，不增加构建时间
 
-# Limitations
+# 限制
 
-- Due to the reliance on `next/image`, unless you are using an external image CDN like Cloudinary or Imgix, it is practically required to use Vercel for hosting. This is because the component acts like a serverless function that calls a highly optimized image CDN.
+- 依赖 `next/image`，若不用 Cloudinary、Imgix 等外部图床，实际多需部署在 Vercel，因为组件会走其优化 CDN。
+  若不想绑定 Vercel，可去掉 `lib/mdx.js` 中 `remarkPlugins` 的 `imgToJsx`，不再替换默认 `img` 标签。
+  也可等待构建时图片优化的官方支持；[next-optimized-images](https://github.com/cyrilwanner/next-optimized-images) 等库支持构建时处理，但需通过 webpack 转换，本模板未采用。
 
-  If you do not want to be tied to Vercel, you can remove `imgToJsx` in `remarkPlugins` in `lib/mdx.js`. This would avoid substituting the default `img` tag.
-
-  Alternatively, one could wait for image optimization at build time to be supported. A different library, [next-optimized-images](https://github.com/cyrilwanner/next-optimized-images) does that, although it requires transforming the images through webpack which is not done here.
-
-- Images from external links are not passed through `next/image`
-- All images have to be stored in the `public` folder e.g `/static/images/ocean.jpeg`
+- 外链图片不会经过 `next/image` 优化
+- 图片需放在 `public` 目录下，例如 `/static/images/ocean.jpeg`

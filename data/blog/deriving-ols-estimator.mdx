@@ -1,34 +1,30 @@
 ---
-title: Deriving the OLS Estimator
+title: OLS 估计量的推导
 date: '2020-12-21'
-tags: ['next js', 'math', 'ols']
+tags: ['next-js', '数学', 'ols']
 draft: false
-summary: 'How to derive the OLS Estimator with matrix notation and a tour of math typesetting using markdown with the help of KaTeX.'
+summary: '用矩阵形式推导 OLS 估计量，并演示在 Markdown 中用 KaTeX 进行数学排版。'
 ---
 
-# Introduction
+# 简介
 
-Parsing and display of math equations is included in this blog template. Parsing of math is enabled by `remark-math` and `rehype-katex`.
-KaTeX and its associated font is included in `_document.js` so feel free to use it on any page.
-[^footnote]
+本博客模板支持数学公式的解析与展示，由 `remark-math` 与 `rehype-katex` 实现。KaTeX 及其字体已在 `_document.js` 中引入，可在任意页面使用。[^footnote]
 
-[^footnote]: For the full list of supported TeX functions, check out the [KaTeX documentation](https://katex.org/docs/supported.html)
+[^footnote]: 支持的 TeX 函数见 [KaTeX 文档](https://katex.org/docs/supported.html)
 
-Inline math symbols can be included by enclosing the term between the `$` symbol.
+行内公式用 `$` 包裹。
 
-Math code blocks are denoted by `$$`.
+独立公式块用 `$$` 表示。
 
-If you intend to use the `$` sign instead of math, you can escape it (`\$`), or specify the HTML entity (`&dollar;`) [^2]
+若需使用美元符号本身，可转义 `\$` 或使用 HTML 实体 `&dollar;`。[^2]
 
-Inline or manually enumerated footnotes are also supported. Click on the links above to see them in action.
+[^2]: 例如 \$10 与 &dollar;20。
 
-[^2]: \$10 and &dollar;20.
+# OLS 估计量的推导
 
-# Deriving the OLS Estimator
+采用矩阵记号：设 $n$ 为观测数，$k$ 为回归元个数。
 
-Using matrix notation, let $n$ denote the number of observations and $k$ denote the number of regressors.
-
-The vector of outcome variables $\mathbf{Y}$ is a $n \times 1$ matrix,
+结果变量向量 $\mathbf{Y}$ 为 $n \times 1$ 矩阵：
 
 ```tex
 \mathbf{Y} = \left[\begin{array}
@@ -52,7 +48,7 @@ $$
 \end{array}\right]
 $$
 
-The matrix of regressors $\mathbf{X}$ is a $n \times k$ matrix (or each row is a $k \times 1$ vector),
+回归元矩阵 $\mathbf{X}$ 为 $n \times k$（每行为 $k \times 1$ 向量）：
 
 ```latex
 \mathbf{X} = \left[\begin{array}
@@ -92,33 +88,33 @@ $$
 \end{array}\right]
 $$
 
-The vector of error terms $\mathbf{U}$ is also a $n \times 1$ matrix.
+误差项向量 $\mathbf{U}$ 也为 $n \times 1$。
 
-At times it might be easier to use vector notation. For consistency, I will use the bold small x to denote a vector and capital letters to denote a matrix. Single observations are denoted by the subscript.
+有时用向量记号更简便。为一致起见，用小写粗体表示向量、大写表示矩阵，下标表示单次观测。
 
-## Least Squares
+## 最小二乘
 
-**Start**:  
+**起点**：  
 $$y_i = \mathbf{x}'_i \beta + u_i$$
 
-**Assumptions**:
+**假定**：
 
-1. Linearity (given above)
-2. $E(\mathbf{U}|\mathbf{X}) = 0$ (conditional independence)
-3. rank($\mathbf{X}$) = $k$ (no multi-collinearity i.e. full rank)
-4. $Var(\mathbf{U}|\mathbf{X}) = \sigma^2 I_n$ (Homoskedascity)
+1. 线性（如上）
+2. $E(\mathbf{U}|\mathbf{X}) = 0$（条件独立性）
+3. rank($\mathbf{X}$) = $k$（无多重共线性，满秩）
+4. $Var(\mathbf{U}|\mathbf{X}) = \sigma^2 I_n$（同方差）
 
-**Aim**:  
-Find $\beta$ that minimises the sum of squared errors:
+**目标**：  
+求使残差平方和最小的 $\beta$：
 
 $$
 Q = \sum_{i=1}^{n}{u_i^2} = \sum_{i=1}^{n}{(y_i - \mathbf{x}'_i\beta)^2} = (Y-X\beta)'(Y-X\beta)
 $$
 
-**Solution**:  
-Hints: $Q$ is a $1 \times 1$ scalar, by symmetry $\frac{\partial b'Ab}{\partial b} = 2Ab$.
+**解**：  
+提示：$Q$ 为 $1 \times 1$ 标量，由对称性 $\frac{\partial b'Ab}{\partial b} = 2Ab$。
 
-Take matrix derivative w.r.t $\beta$:
+对 $\beta$ 求矩阵导数：
 
 ```tex
 \begin{aligned}
