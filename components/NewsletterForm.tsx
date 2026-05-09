@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import siteMetadata from '@/data/siteMetadata'
 
 export default function NewsletterForm() {
   const [email, setEmail] = useState('')
@@ -37,7 +38,9 @@ export default function NewsletterForm() {
 
   return (
     <div className="mx-auto max-w-md">
-      <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-gray-100">订阅邮件通知</h3>
+      <h3 className="mb-2 text-lg font-semibold text-gray-900 dark:text-gray-100">
+        订阅邮件通知
+      </h3>
       <p className="mb-4 text-sm text-gray-600 dark:text-gray-400">
         订阅后，您将收到最新文章的通知。
       </p>
@@ -54,7 +57,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={status === 'loading'}
-          className="focus:ring-primary-500 bg-primary-600 hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-400 rounded-md border border-transparent px-4 py-2 text-sm font-medium whitespace-nowrap text-white transition-colors focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+          className="focus:ring-primary-500 whitespace-nowrap rounded-md border border-transparent bg-primary-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-primary-500 dark:hover:bg-primary-400"
         >
           {status === 'loading' ? '订阅中...' : '订阅'}
         </button>
